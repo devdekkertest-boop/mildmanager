@@ -1,0 +1,29 @@
+# Exemplo para Fly.io (opcional).
+# Antes do primeiro deploy:
+#   fly volumes create mildmanager_data --size 1 --region gru
+#   fly secrets set DISCORD_TOKEN=... GUILD_ID=...
+#   fly deploy
+# O volume guarda o banco SQLite em /app/data (persistente entre deploys).
+app = "mildmanager"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DB_PATH = "/app/data/mildmanager.db"
+  LOG_DIR = "/app/logs"
+  TRANSCRIPTS_DIR = "/app/data/transcripts"
+  LOG_LEVEL = "INFO"
+
+[[mounts]]
+  source = "mildmanager_data"
+  destination = "/app/data"
+
+[[restart]]
+  policy = "always"
+  max_retries = 10
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

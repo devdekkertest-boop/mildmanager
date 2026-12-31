@@ -1,0 +1,27 @@
+[Unit]
+Description=MildManager - Bot oficial do Mild Launcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Ajuste o usuário e o caminho conforme a sua máquina virtual
+User=mildmanager
+Group=mildmanager
+WorkingDirectory=/opt/mildmanager
+ExecStart=/opt/mildmanager/.venv/bin/python -u /opt/mildmanager/bot.py
+EnvironmentFile=/opt/mildmanager/.env
+# Reinicia sozinho após qualquer falha, a cada 5 segundos
+Restart=always
+RestartSec=5
+# Limite de tentativas para não entrar em loop infinito em erro de configuração
+StartLimitIntervalSec=300
+StartLimitBurst=20
+# Segurança básica
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/mildmanager/data /opt/mildmanager/logs
+
+[Install]
+WantedBy=multi-user.target
